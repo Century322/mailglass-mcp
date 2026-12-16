@@ -6,7 +6,7 @@ This package is the standalone, self-hosted edition of the MailGlass MCP tool la
 
 ## Do I need an account?
 
-**The MCP server itself is free to install and run** (`npx mailglass-mcp`). But the tools operate on real mailboxes, so calling them requires a **MailGlass API token**. No payment is needed to try it — there are two free paths:
+**The MCP server itself is free to install and run.** The npm package is being published; until it lands, install from source (two commands, see [Quickstart](#quickstart)) — `npx mailglass-mcp` will work as soon as the npm release is live. But the tools operate on real mailboxes, so calling them requires a **MailGlass API token**. No payment is needed to try it — there are two free paths:
 
 1. **Free MailGlass account (for humans).** Sign up at [mail.dygc.email](https://mail.dygc.email). The free tier includes 3 inboxes, 100 inbound messages/month, and 7-day retention. Then create a token in the console under **API Tokens** (shown once; tokens are bound to one project with read/write scopes).
 2. **Agent self-registration (no sign-up form).** Agents can onboard programmatically: `POST https://mail.dygc.email/v1/onboard` (public endpoint, optional `Idempotency-Key` header) returns a free-tier account, a default project, and a main API token in one call. Self-serve accounts are send-locked until a paid plan is active; receiving, waiting, and extraction work immediately.
@@ -23,11 +23,18 @@ curl -X POST https://mail.dygc.email/v1/onboard \
   -d '{}'
 # → data.token = mgl_live_...   data.account.projectId = prj_...
 
-# 2) Run the MCP server with that token
-MAILGLASS_API_TOKEN=mgl_live_... npx mailglass-mcp
+# 2) Install from source (until the npm package is published)
+git clone https://github.com/Century322/mailglass-mcp.git
+cd mailglass-mcp && npm install && npm run build
+
+# 3) Run the MCP server with that token
+MAILGLASS_API_TOKEN=mgl_live_... node dist/index.js
+# Once the npm release is live this becomes: npx mailglass-mcp
 ```
 
 Then ask your agent to, for example: *"Create a MailGlass inbox, give me the address, wait for the verification code, and delete the message afterwards."* The `await_verification` tool does that whole loop in one call.
+
+> **Source install:** in the client configs below, replace the `npx` command with `node` and the absolute path to your cloned `dist/index.js` (e.g. `"command": "node", "args": ["/path/to/mailglass-mcp/dist/index.js"]`). The `npx` form works once the npm package is published.
 
 ### Claude Code
 
@@ -115,8 +122,8 @@ Requirements: Node.js ≥ 18. The server speaks MCP over stdio; logs go to stder
 
 `mailglass-mcp` 是 MailGlass（为 AI Agent 与自动化设计的临时邮箱服务）的 MCP 服务器：给 Claude Code、Codex 等任何 MCP 客户端提供 14 个工具——建收件箱、等验证码、结构化提取邮件字段、发信、管理 Webhook 与提取规则。
 
-- **要不要账号**：服务器本身免费安装（`npx mailglass-mcp`），但调用工具需要 MailGlass API token。两条免费路径：① 在 [mail.dygc.email](https://mail.dygc.email) 注册免费账号（3 个收件箱、每月 100 封入站、7 天保留），在控制台 API Tokens 页创建 token；② Agent 自助开通：`POST /v1/onboard` 一次返回免费账号、默认项目与 token，无需人工注册。试用不需要付费；发信与提取规则创建为付费功能，免费账号调用会得到明确的套餐错误。
-- **快速开始**：`MAILGLASS_API_TOKEN=mgl_live_... npx mailglass-mcp`，然后让 Agent 调用 `await_verification` 即可一键完成「建箱 → 等验证码 → 结构化结果 → 自动回收」。
+- **要不要账号**：服务器本身免费安装（npm 包发布中，发布前按上面 Quickstart 从源码装：clone 后 `npm install && npm run build`，再 `node dist/index.js`；npm 上线后可用 `npx mailglass-mcp`），但调用工具需要 MailGlass API token。两条免费路径：① 在 [mail.dygc.email](https://mail.dygc.email) 注册免费账号（3 个收件箱、每月 100 封入站、7 天保留），在控制台 API Tokens 页创建 token；② Agent 自助开通：`POST /v1/onboard` 一次返回免费账号、默认项目与 token，无需人工注册。试用不需要付费；发信与提取规则创建为付费功能，免费账号调用会得到明确的套餐错误。
+- **快速开始**：`MAILGLASS_API_TOKEN=mgl_live_... node dist/index.js`（npm 上线后可用 `npx mailglass-mcp`），然后让 Agent 调用 `await_verification` 即可一键完成「建箱 → 等验证码 → 结构化结果 → 自动回收」。
 - **托管版**：不想本地装也可以直接连托管 MCP 端点 `https://mail.dygc.email/mcp`（URL + Bearer token），已上架官方 MCP Registry（`email.dygc/mailglass`）与 Glama。
 
 ## License

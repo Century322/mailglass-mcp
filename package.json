@@ -32,6 +32,7 @@
     "mailglass"
   ],
   "license": "MIT",
+  "mcpName": "io.github.Century322/mailglass-mcp",
   "name": "mailglass-mcp",
   "repository": {
     "type": "git",

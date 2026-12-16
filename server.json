@@ -1,1 +1,54 @@
-{"$schema":"https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json","description":"Disposable email for AI agents: create inboxes, wait for verification codes, extract fields, send mail, manage webhooks.","name":"io.github.Century322/mailglass-mcp","packages":[{"environmentVariables":[{"description":"MailGlass API token (free via console API Tokens page or POST /v1/onboard)","isRequired":true,"isSecret":true,"name":"MAILGLASS_API_TOKEN"},{"description":"Service origin override (default https://mail.dygc.email)","isRequired":false,"name":"MAILGLASS_BASE_URL"},{"description":"Project override (default: resolved from the token)","isRequired":false,"name":"MAILGLASS_PROJECT_ID"}],"identifier":"mailglass-mcp","registryType":"npm","transport":{"type":"stdio"},"version":"0.1.0"}],"remotes":[{"headers":[{"description":"Bearer MailGlass API token","isRequired":true,"isSecret":true,"name":"Authorization"}],"type":"streamable-http","url":"https://mail.dygc.email/mcp"}],"repository":{"source":"github","url":"https://github.com/Century322/mailglass-mcp"},"title":"MailGlass MCP","version":"0.1.0","websiteUrl":"https://mail.dygc.email"}
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "description": "Disposable email for AI agents: inboxes, verification codes, extraction, webhooks.",
+  "name": "io.github.Century322/mailglass-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "MailGlass API token (free via console API Tokens page or POST /v1/onboard)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MAILGLASS_API_TOKEN"
+        },
+        {
+          "description": "Service origin override (default https://mail.dygc.email)",
+          "isRequired": false,
+          "name": "MAILGLASS_BASE_URL"
+        },
+        {
+          "description": "Project override (default: resolved from the token)",
+          "isRequired": false,
+          "name": "MAILGLASS_PROJECT_ID"
+        }
+      ],
+      "identifier": "mailglass-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "Bearer MailGlass API token",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization"
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://mail.dygc.email/mcp"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/Century322/mailglass-mcp"
+  },
+  "title": "MailGlass MCP",
+  "version": "0.1.0",
+  "websiteUrl": "https://mail.dygc.email"
+}
